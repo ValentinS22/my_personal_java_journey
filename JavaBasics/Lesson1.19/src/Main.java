@@ -1,7 +1,9 @@
+import java.util.Scanner;
+
 public class Main {
 
     public static void main(String[] args) {
-        Main.exFive();
+        Main.exTen();
     }
 
     public static void exOne() {
@@ -49,5 +51,64 @@ public class Main {
         }
 
         System.out.println("Index for first a: " + foundIndex);
+    }
+
+    static final int SENTINEL = -1;
+
+    public static void exSix(){
+        // The user enters numbers. When -1 is entered, stop the loop. Do not add the sentinel to the total.
+        Scanner scanner = new Scanner(System.in);
+        int inputNumber = 0;
+        int total = 0;
+
+        while(true) {
+            System.out.print("Enter a number to add to the total or -1 to end: ");
+            inputNumber = Integer.parseInt(scanner.nextLine().strip());
+            if(inputNumber != SENTINEL) {
+                total += inputNumber;
+            } else {
+                break;
+            }
+        }
+
+        System.out.println("Total: " + total);
+    }
+
+    public static void exEight() {
+        // Create a 3 × 3 nested loop. For each row, stop the inner loop when column 2 is reached. Expected:
+        for(int i=1; i <= 3; i++) {
+            for(int j=1; j <= 3; j++) {
+                if(j == 2) {
+                    break;
+                } else {
+                    System.out.println(i + ", " + j);
+                }
+            }
+        }
+    }
+
+    public static void exNine() {
+        // Inside a nested loop, exit both loops when the coordinate 2, 3 is found.
+        outer:
+        for(int i=1; i <= 3; i++) {
+            for(int j=1; j <= 3; j++) {
+                if(i == 2 && j == 3) {
+                    break outer;
+                } else {
+                    System.out.println(i + ", " + j);
+                }
+            }
+        }
+    }
+
+    public static void exTen() {
+        // Iterate through the numbers from 1 to 20. Skip numbers that are not divisible by 3, and print only the divisible numbers.
+        for(int i=1; i <=20; i++) {
+            if(i % 3 != 0) {
+                continue;
+            } else {
+                System.out.println("Number " + i + " is divisible by 3.");
+            }
+        }
     }
 }
