@@ -1,3 +1,5 @@
+package content;
+
 public class VideoLesson extends ContentItem {
 
     private final String videoUrl;

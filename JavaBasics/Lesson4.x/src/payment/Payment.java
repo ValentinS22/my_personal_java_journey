@@ -1,3 +1,5 @@
+package payment;
+
 public abstract class Payment {
 
     private int priceInPaisa;
@@ -11,6 +13,10 @@ public abstract class Payment {
         this.processed = false;
     }
 
+    public boolean getProcessed() {
+        return processed;
+    }
+
     public abstract String getMethod();
 
     public abstract boolean authorize();
@@ -18,7 +24,8 @@ public abstract class Payment {
     public final String process() {
         if(!processed) {
             this.processed = true;
-            return getMethod() + " " + this.priceInPaisa + ": " + authorize();
+
+            return getMethod() + " " + this.priceInPaisa + " Paisa: " + authorize();
         } else {
             return getMethod() + " already processed.";
         }

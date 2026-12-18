@@ -1,3 +1,5 @@
+package content;
+
 public class QuizLesson extends ContentItem {
 
     private int questionCount;

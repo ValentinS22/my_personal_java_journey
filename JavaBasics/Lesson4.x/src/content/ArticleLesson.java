@@ -1,3 +1,5 @@
+package content;
+
 public class ArticleLesson extends ContentItem {
 
     private final String content;

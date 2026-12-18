@@ -1,3 +1,5 @@
+package content;
+
 public abstract class ContentItem {
 
     private final long id;
